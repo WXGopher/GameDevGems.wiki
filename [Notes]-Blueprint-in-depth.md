@@ -2,13 +2,13 @@ Adapted from "Blueprint in depth": https://www.youtube.com/watch?v=j6mskTgL7kU
 
 ### Introduction
 
-![](https://github.com/WXGopher/GameDevGems/tree/master/images/UE4_bp.assets/image-20210523163730970.png)
+![](https://raw.githubusercontent.com/WXGopher/GameDevGems/master/images/UE4_bp.assets/image-20210523163730970.png)
 
 
 
 Blueprint features
 
-![](https://github.com/WXGopher/GameDevGems/tree/master/images/UE4_bp.assets/image-20210524094557436.png)
+![](https://raw.githubusercontent.com/WXGopher/GameDevGems/master/images/UE4_bp.assets/image-20210524094557436.png)
 
 BP features
 
@@ -20,7 +20,7 @@ BP features
 6.  interfaces
 7.  data table/curves/data assets 
 
-![](https://github.com/WXGopher/GameDevGems/tree/master/images/UE4_bp.assets/image-20210524100540349.png)
+![](https://raw.githubusercontent.com/WXGopher/GameDevGems/master/images/UE4_bp.assets/image-20210524100540349.png)
 
 
 
@@ -28,13 +28,13 @@ BP features
 
 A classical (and bad and complicated) example:
 
-![](https://github.com/WXGopher/GameDevGems/tree/master/images/UE4_bp.assets/image-20210524110110641.png)
+![](https://raw.githubusercontent.com/WXGopher/GameDevGems/master/images/UE4_bp.assets/image-20210524110110641.png)
 
 Keep everything as simple as possible but have enough complexity.
 
 Here is a remark on the performance of BP:
 
-![](https://github.com/WXGopher/GameDevGems/tree/master/images/UE4_bp.assets/image-20210526201023517.png)
+![](https://raw.githubusercontent.com/WXGopher/GameDevGems/master/images/UE4_bp.assets/image-20210526201023517.png)
 
 Performance is mainly cost in between BP nodes (not within BP nodes themselves). This only happens in execution (not itself, say, embedding content)
 
@@ -57,7 +57,7 @@ BP is currently always executed single-threaded.
 
 BP executes in a difference speed under different scenario (PIE, dev play, shipping play), like this experiment:
 
-![](https://github.com/WXGopher/GameDevGems/tree/master/images/UE4_bp.assets/image-20210526201905278.png)
+![](https://raw.githubusercontent.com/WXGopher/GameDevGems/master/images/UE4_bp.assets/image-20210526201905278.png)
 
 Meanwhile native (C++) is blazingly fast (would be the x-axis if shown on the diagram above).
 
@@ -69,11 +69,11 @@ C++ are loaded on project boot but contents are loaded on an as-needed basis. Un
 
 So avoid loading a BP that references a loooot of other BPs or content, instead split those off into child BP classes, in a word:
 
-![](https://github.com/WXGopher/GameDevGems/tree/master/images/UE4_bp.assets/image-20210526205717391.png)
+![](https://raw.githubusercontent.com/WXGopher/GameDevGems/master/images/UE4_bp.assets/image-20210526205717391.png)
 
 and an example:
 
-![](https://github.com/WXGopher/GameDevGems/tree/master/images/UE4_bp.assets/image-20210526205806465.png)
+![](https://raw.githubusercontent.com/WXGopher/GameDevGems/master/images/UE4_bp.assets/image-20210526205806465.png)
 
 
 
@@ -81,11 +81,11 @@ and an example:
 
 Quick remarks on compilation:
 
-![](https://github.com/WXGopher/GameDevGems/tree/master/images/UE4_bp.assets/image-20210526212913693.png)
+![](https://raw.githubusercontent.com/WXGopher/GameDevGems/master/images/UE4_bp.assets/image-20210526212913693.png)
 
 There IS limitation on BP compilation:
 
-![](https://github.com/WXGopher/GameDevGems/tree/master/images/UE4_bp.assets/image-20210526213025637.png)
+![](https://raw.githubusercontent.com/WXGopher/GameDevGems/master/images/UE4_bp.assets/image-20210526213025637.png)
 
 To speed up compilation:
 
@@ -100,4 +100,4 @@ To speed up compilation:
 
 Ideally in larger projects, most classes should at all times be made in C++ but extended in BP. 
 
-![](https://github.com/WXGopher/GameDevGems/tree/master/images/UE4_bp.assets/image-20210529095638581.png)
+![](https://raw.githubusercontent.com/WXGopher/GameDevGems/master/images/UE4_bp.assets/image-20210529095638581.png)

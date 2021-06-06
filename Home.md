@@ -4,4 +4,4 @@ This is a place where I share my notes and experience with learning and playing 
 
 For my other notes on computer graphics, see [Gopher-awesomeness](https://github.com/WXGopher/gopher-awesomeness).
 
-Contact: wxguojlu at hotmail dot com
+Contact: wxguojlu 4t hotmail d0t com

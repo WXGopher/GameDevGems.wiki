@@ -1,6 +1,6 @@
 ### Pitfalls in UE4
 
-Here is a collection of random pitfalls (~~it is a feature not a bug~~) I've encountered. 
+Here is a collection of random pitfalls (~~they are feature not bugs~~) I've encountered. 
 
 
 

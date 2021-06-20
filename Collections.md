@@ -2,6 +2,8 @@ A list of awesome articles.
 
 ### UE4 documentation
 
+Here is a curated list of UE4 documentation, as you know most of the official documentation are inscrutable.
+
 *  Game mode and game state: https://docs.unrealengine.com/en-US/InteractiveExperiences/Framework/GameMode/index.html
 
 *  BP quickstart: https://docs.unrealengine.com/en-US/ProgrammingAndScripting/Blueprints/BestPractices/index.html

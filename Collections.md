@@ -8,11 +8,11 @@ A list of awesome articles.
 
 *  UPROPERTY specifier: https://docs.unrealengine.com/en-US/ProgrammingAndScripting/GameplayArchitecture/Properties/Specifiers/index.html
 
-*  UE4 delegates https://docs.unrealengine.com/en-US/ProgrammingAndScripting/ProgrammingWithCPP/UnrealArchitecture/Delegates/index.html
+*  UE4 delegates: https://docs.unrealengine.com/en-US/ProgrammingAndScripting/ProgrammingWithCPP/UnrealArchitecture/Delegates/index.html
 
-*  UE4 gameplay https://docs.unrealengine.com/en-US/InteractiveExperiences/Framework/index.html
+*  UE4 gameplay: https://docs.unrealengine.com/en-US/InteractiveExperiences/Framework/index.html
 
-*  UE4 C++ https://docs.unrealengine.com/4.26/en-US/ProgrammingAndScripting/ProgrammingWithCPP/
+*  UE4 C++: https://docs.unrealengine.com/4.26/en-US/ProgrammingAndScripting/ProgrammingWithCPP/
 
 *  Unreal for Unity developers: https://docs.unrealengine.com/en-US/Basics/UnrealEngineForUnityDevs/index.html
 
@@ -23,4 +23,6 @@ A list of awesome articles.
 
 *  UHT (in Chinese): https://imzlp.com/posts/16643/
 
-*  Editor pro tips https://www.unrealengine.com/en-US/events/unreal-fest-europe-2019/100-ue4-tips-and-tricks
+*  Editor pro tips: https://www.unrealengine.com/en-US/events/unreal-fest-europe-2019/100-ue4-tips-and-tricks
+
+* Inside UE4 (in Chinese): https://www.zhihu.com/column/insideue4 

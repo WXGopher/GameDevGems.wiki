@@ -47,7 +47,7 @@ I'm talking about "setting up properties" not just "reading properties", so thin
     
     for(USCS_Node* SCSNode : BPNodes)
     {
-        if (SCSNode->GetVariableName() == FName(TEXT("WholeMesh")))
+        if (SCSNode->GetVariableName() == FName(TEXT("MeshName")))
         {
     	// cast it to whatever you think it should be
         UStaticMeshComponent* SMC = Cast<UStaticMeshComponent>(SCSNode->ComponentTemplate);

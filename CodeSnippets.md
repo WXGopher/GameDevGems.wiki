@@ -90,9 +90,9 @@ I'm talking about "setting up properties" not just "reading properties", so thin
         FComponentKey Key(Node);
     
         const bool bBlueprintCanOverrideComponentFromKey = Key.IsValid()
-                &amp;&amp; BPPtr
-                &amp;&amp; BPPtr->ParentClass
-                &amp;&amp; BPPtr->ParentClass->IsChildOf(Key.GetComponentOwner());
+                  && BPPtr
+                  && BPPtr->ParentClass
+                  && BPPtr->ParentClass->IsChildOf(Key.GetComponentOwner());
     
         if (bBlueprintCanOverrideComponentFromKey)
         {

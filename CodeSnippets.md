@@ -47,7 +47,7 @@ I'm talking about "setting up properties" not just "reading properties", so thin
     
     for(USCS_Node* SCSNode : BPNodes)
     {
-        if (SCSNode->GetVariableName() == FName(TEXT("WholeMeshA")))
+        if (SCSNode->GetVariableName() == FName(TEXT("WholeMesh")))
         {
     	// cast it to whatever you think it should be
         UStaticMeshComponent* SMC = Cast<UStaticMeshComponent>(SCSNode->ComponentTemplate);
@@ -56,7 +56,7 @@ I'm talking about "setting up properties" not just "reading properties", so thin
     }
     ```
 
-2. The above code does not retrieve its blueprint *variables* yet. Here is how you can do this using reflection:
+2. For blueprint *variables*,  you can also use reflection:
 
     ```c++
     // for example, we want to set a static mesh SomeNameYouWant
@@ -71,7 +71,7 @@ I'm talking about "setting up properties" not just "reading properties", so thin
     
     ```
 
-3. However, if you are dealing with a blueprint *inherited from* a blueprint, you should do this:
+3. However, if you are dealing with a blueprint *inherited from* a *blueprint*, `SimpleConstructionScript` will return empty nodes, but you can do this:
 
     ```C++
     

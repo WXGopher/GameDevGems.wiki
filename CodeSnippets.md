@@ -117,5 +117,73 @@ I'm talking about "setting up properties" not just "reading properties", so thin
     // you can use Component->GetName() to query the specific component you want. Howver, note that the name is not what it is displayed in the blueprint editor. Put a breakpoint there to see what it looks like.
     ```
 
-    
+
+#### Dump PX profiling information
+
+PhysX has its own cycle counter, tagged with `PX_PROFILE_ZONE`. These information by default will not be collected in UE. Here is a diff patch to tell UE to collect information from PhysX.
+
+```C++
+diff --git a/Engine/Source/Runtime/Engine/Private/PhysicsEngine/PhysLevel.cpp b/Engine/Source/Runtime/Engine/Private/PhysicsEngine/PhysLevel.cpp
+
+--- a/Engine/Source/Runtime/Engine/Private/PhysicsEngine/PhysLevel.cpp
++++ b/Engine/Source/Runtime/Engine/Private/PhysicsEngine/PhysLevel.cpp
+@@ -287,6 +287,10 @@ bool InitGamePhys()
+ 		DeferredPhysResourceCleanup();
+ 	});
+ 	
++#if PHYSICS_INTERFACE_PHYSX && STATS
++	physx::PxProfilerCallback* profiler = new FPhysXProfilerCallback();
++	PxSetProfilerCallback(profiler);
++#endif
+ 
+ 	// Message to the log that physics is initialised and which interface we are using.
+ 	UE_LOG(LogInit, Log, TEXT("Physics initialised using underlying interface: %s"), *FPhysicsInterface::GetInterfaceDescription());
+@@ -309,6 +313,17 @@ void TermGamePhys()
+ 		FPhysxSharedData::Terminate();	//early out before TermGamePhysCore so kill this - not sure if this is a real case we even care about
+ 		return;
+ 	}
++
++#if STATS
++	FPhysXProfilerCallback* profiler = static_cast<FPhysXProfilerCallback*>(PxGetProfilerCallback());
++
++	if (profiler != nullptr)
++	{
++		delete profiler;
++	}
++	PxSetProfilerCallback(0);
++#endif
++
+ #endif
+ 
+ 	if (GPhysCommandHandler != NULL)
+diff --git a/Engine/Source/Runtime/Engine/Private/PhysicsEngine/PhysXSupport.cpp b/Engine/Source/Runtime/Engine/Private/PhysicsEngine/PhysXSupport.cpp
+
+--- a/Engine/Source/Runtime/Engine/Private/PhysicsEngine/PhysXSupport.cpp
++++ b/Engine/Source/Runtime/Engine/Private/PhysicsEngine/PhysXSupport.cpp
+@@ -624,20 +624,21 @@ PxCollection* MakePhysXCollection(const TArray<UPhysicalMaterial*>& PhysicalMate
+ 
+ void* FPhysXProfilerCallback::zoneStart(const char* eventName, bool detached, uint64_t contextId)
+ {
+-	if(GCycleStatsShouldEmitNamedEvents > 0)
++#if !(UE_BUILD_TEST || UE_BUILD_SHIPPING)
+ 	{
+ 		FPlatformMisc::BeginNamedEvent(FColor::Red, *FString::Printf(TEXT("PHYSX: %s"), StringCast<TCHAR>(eventName).Get()));
+ 	}
+-
++#endif
+ 	return nullptr;
+ }
+ 
+ void FPhysXProfilerCallback::zoneEnd(void* profilerData, const char* eventName, bool detached, uint64_t contextId)
+ {
+-	if(GCycleStatsShouldEmitNamedEvents > 0)
++#if !(UE_BUILD_TEST || UE_BUILD_SHIPPING)
+ 	{
+ 		FPlatformMisc::EndNamedEvent();
+ 	}
++#endif
+ }
+ 
+ void FPhysXMbpBroadphaseCallback::onObjectOutOfBounds(PxShape& InShape, PxActor& InActor)
+```
 
